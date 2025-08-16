@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vancart Fashions LLC</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f7f4;
+      color: #444;
+    }
+
+    header {
+      background-color: #d8a7b1;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #b5838d;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .service-box {
+      flex: 1 1 300px;
+      border: 1px solid #ccc;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+    }
+
+    button {
+      background-color: #b5838d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #9c4d63;
+    }
+
+    footer {
+      background-color: #d8a7b1;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Vancart Fashions LLC</h1>
+    <p>Custom Clothing | Alterations | Tailoring</p>
+  </header>
+
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="container">
+    <h2 id="services">Our Services</h2>
+    <div class="services">
+      <div class="service-box">
+        <h3>Custom Stitching</h3>
+        <p>We design and stitch clothes tailored just for you. Bring your ideas to life!</p>
+      </div>
+      <div class="service-box">
+        <h3>Alterations</h3>
+        <p>Perfect fit every time. We handle length, width, and style alterations.</p>
+      </div>
+      <div class="service-box">
+        <h3>Repairs</h3>
+        <p>Fix tears, zippers, and buttons with expert care and precision.</p>
+      </div>
+    </div>
+
+
+<h2 id="contact">Contact Us</h2>
+<p>Have a question or want to book an appointment? Send us a message below:</p>
+
+<form id="contactForm" onsubmit="return validateForm()" style="max-width: 500px;">
+  <label for="name">Name:</label><br />
+  <input type="text" id="name" name="name" required style="width: 100%; padding: 10px; margin-bottom: 10px;"><br />
+
+  <label for="email">Email:</label><br />
+  <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; margin-bottom: 10px;"><br />
+
+  <label for="message">Message:</label><br />
+  <textarea id="message" name="message" rows="5" required style="width: 100%; padding: 10px; margin-bottom: 10px;"></textarea><br />
+
+  <button type="submit">Send Message</button>
+</form>
+</html>
+
+<script>
+  function validateForm() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill out all fields.");
+      return false;
+    }
+
+    // Basic success message (no server yet)
+    alert("Thank you for your message! We'll get back to you soon.");
+    
+    // Clear the form
+    document.getElementById("contactForm").reset();
+    return false; // prevent actual form submission since there's no backend
+  }
+</script>
